@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>個人簡歷 - 李毅</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f4f4f4;
+    }
+
+    /* 導航欄 */
+    nav {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.3s;
+    }
+
+    nav a:hover {
+      opacity: 0.8;
+    }
+
+    /* 容器 */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 首頁部分 */
+    .hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 80px 20px;
+      margin-bottom: 40px;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      animation: fadeInDown 0.8s ease-out;
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .hero-text .subtitle {
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .hero-image {
+      text-align: center;
+      animation: fadeInRight 0.8s ease-out;
+    }
+
+    .hero-image img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 5px solid white;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: white;
+      color: #667eea;
+      padding: 12px 30px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: transform 0.3s, box-shadow 0.3s;
+      margin: 0 10px;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    /* 通用部分樣式 */
+    section {
+      background: white;
+      margin-bottom: 40px;
+      padding: 50px 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #667eea;
+      font-size: 2rem;
+      margin-bottom: 30px;
+      padding-bottom: 15px;
+      border-bottom: 3px solid #667eea;
+    }
+
+    /* 關於我 */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .about-text p {
+      margin-bottom: 15px;
+      text-align: justify;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .skill-item {
+      background: #f8f9fa;
+      padding: 10px 15px;
+      border-radius: 5px;
+      border-left: 4px solid #667eea;
+    }
+
+    /* 工作經驗 */
+    .experience-item {
+      margin-bottom: 30px;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      border-left: 4px solid #667eea;
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .experience-item::before {
+      content: '';
+      position: absolute;
+      left: -12px;
+      top: 25px;
+      width: 20px;
+      height: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%;
+      border: 3px solid white;
+    }
+
+    .experience-item h3 {
+      color: #667eea;
+      margin-bottom: 5px;
+    }
+
+    .experience-item .company {
+      font-weight: bold;
+      color: #764ba2;
+      margin-bottom: 5px;
+    }
+
+    .experience-item .date {
+      color: #888;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .experience-item p {
+      color: #555;
+    }
+
+    /* 教育背景 */
+    .education-item {
+      margin-bottom: 25px;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      border-left: 4px solid #764ba2;
+    }
+
+    .education-item h3 {
+      color: #764ba2;
+      margin-bottom: 5px;
+    }
+
+    .education-item .school {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .education-item .date {
+      color: #888;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    /* 技能 */
+    .skills-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .skill-category {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .skill-category h3 {
+      color: #667eea;
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+
+    .skill-item-container {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .skill-item-bar {
+      text-align: left;
+    }
+
+    .skill-item-bar .skill-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      font-size: 0.9rem;
+      color: #333;
+    }
+
+    .skill-item-bar .skill-bar {
+      width: 100%;
+      height: 8px;
+      background: #e9ecef;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .skill-item-bar .skill-progress {
+      height: 100%;
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      border-radius: 5px;
+      transition: width 0.6s ease-out;
+    }
+
+    .skill-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      margin: 5px;
+      font-size: 0.9rem;
+    }
+
+    /* 專案作品 */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .project-card {
+      background: #f8f9fa;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(102, 126, 234, 0.3);
+      border-color: #667eea;
+    }
+
+    .project-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      min-height: 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .project-header h3 {
+      margin: 0;
+    }
+
+    .project-header .role {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-top: 5px;
+    }
+
+    .project-content {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-description {
+      margin-bottom: 15px;
+      flex-grow: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .project-tag {
+      background: #e9ecef;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      color: #667eea;
+    }
+
+    /* 聯絡方式 */
+    .contact-section {
+      text-align: center;
+    }
+
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-item a {
+      color: #667eea;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contact-item a:hover {
+      color: #764ba2;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-decoration: none;
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    }
+
+    .social-icon:hover {
+      transform: scale(1.15) rotate(5deg);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    /* 頁腳 */
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* 響應式設計 */
+    @media (max-width: 768px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+
+      .hero-text p {
+        font-size: 0.95rem;
+      }
+
+      .hero-image img {
+        width: 150px;
+        height: 150px;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav ul {
+        gap: 1rem;
+        font-size: 0.9rem;
+      }
+
+      .contact-info {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav ul {
+        gap: 0.5rem;
+        font-size: 0.85rem;
+      }
+
+      .hero-text h1 {
+        font-size: 1.5rem;
+      }
+
+      .hero-text .subtitle {
+        font-size: 1rem;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+
+      .cta-button {
+        display: block;
+        margin: 10px 0;
+      }
+
+      .skill-item-label {
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 導航欄 -->
+  <nav>
+    <ul>
+      <li><a href="#home">首頁</a></li>
+      <li><a href="#about">關於我</a></li>
+      <li><a href="#experience">工作經驗</a></li>
+      <li><a href="#skills">技能</a></li>
+      <li><a href="#projects">專案作品</a></li>
+      <li><a href="#contact">聯絡我</a></li>
+    </ul>
+  </nav>
+
+  <!-- 首頁 -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1>李毅</h1>
+          <p class="subtitle">健身愛好者｜實作型創作者</p>
+          <p>喜歡把興趣做到有成果：健身、剪片、組電腦，用行動打造屬於自己的生活與作品。</p>
+          <a href="#contact" class="cta-button">聯絡我</a>
+          <a href="#projects" class="cta-button">查看作品</a>
+        </div>
+        <div class="hero-image">
+          <img src="me.png" alt="李毅" style="width:200px;height:200px;object-fit:cover;border-radius:50%;border:5px solid white;box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 關於我 -->
+  <section id="about">
+    <div class="container">
+      <h2>關於我</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <p>
+            我是一個每天都在健身房跟鐵塊搏鬥的人。<br>
+            懂健身、會健身、搞健身，是我的三大技能。<br>
+            我不是健美冠軍，但我知道深蹲應該蹲到哪裡算標準。
+          </p>
+          <p>
+            打工兩年多，從牛肉麵店內外場一路做到把第一桶金變成一台我自己組的電腦。<br>
+            有些人把錢存起來，我把錢變成主機。
+          </p>
+          <p>
+            沒在寫程式，但我會剪 Valorant HL。<br>
+            影片不是專業，但至少我自己看得很爽。
+          </p>
+          <p>
+            總之，我不是工程師、不是設計師、不是 PM，<br>
+            但我是很願意努力、願意花時間、願意把興趣做到好的那種人。
+          </p>
+        </div>
+        <div>
+          <h3>核心特色</h3>
+          <div class="skills-grid">
+            <div class="skill-item">✓ 健身（每天把自己操到壞掉）</div>
+            <div class="skill-item">✓ 剪影片（娛樂自己也娛樂朋友）</div>
+            <div class="skill-item">✓ 組電腦（為了把錢花在最爽的地方）</div>
+            <div class="skill-item">✓ 做事有毅力，想做就做到好</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 工作經驗 -->
+  <section id="experience">
+    <div class="container">
+      <h2>工作 / 經驗時間軸</h2>
+      
+      <div class="experience-item">
+        <h3>大學健身房常駐訓練</h3>
+        <div class="company">自主訓練 | 健身愛好者</div>
+        <div class="date">2024年4月 - 至今</div>
+        <p>
+          • 每週固定訓練 4～5 天，堅持運動習慣<br>
+          • 持續研究增肌、減脂相關知識和訓練理論<br>
+          • 實作各種訓練菜單與飲食策略<br>
+          • 累積對健身領域的實務經驗和身體管理能力
+        </p>
+      </div>
+
+      <div class="experience-item">
+        <h3>牛肉麵店工讀生</h3>
+        <div class="company">餐飲業 | 內外場實務</div>
+        <div class="date">2022年初 - 2024年底 (約3年)</div>
+        <p>
+          • 在餐飲業內外場皆有實務經驗<br>
+          • 熟悉基礎餐飲流程、出餐節奏與顧客服務<br>
+          • 透過工作賺到人生第一桶金<br>
+          • 從中體會到責任感與專業態度的重要性
+        </p>
+      </div>
+
+      <div class="experience-item">
+        <h3>自行研究並組裝電腦</h3>
+        <div class="company">硬體學習 | 項目實踐</div>
+        <div class="date">2025年初</div>
+        <p>
+          • 從零開始研究電腦硬體知識<br>
+          • 理解 CPU、主機板、RAM、GPU 等元件的搭配原理<br>
+          • 購入零件自行組裝，成功完成第一台客製化電腦<br>
+          • 把打工所得轉化成自己熱愛的實際作品
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 技能 -->
+  <section id="skills">
+    <div class="container">
+      <h2>技能與專長</h2>
+      <div class="skills-section">
+        <div class="skill-category">
+          <h3>健身相關技能</h3>
+          <div class="skill-item-container">
+            <div class="skill-item-bar">
+              <div class="skill-label">
+                <span>重量訓練</span>
+                <span>95%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" style="width: 95%"></div>
+              </div>
+            </div>
+            <div class="skill-item-bar">
+              <div class="skill-label">
+                <span>訓練菜單理解與實作</span>
+                <span>90%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" style="width: 90%"></div>
+              </div>
+            </div>
+            <div class="skill-item-bar">
+              <div class="skill-label">
+                <span>增肌減脂飲食實務</span>
+                <span>88%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" style="width: 88%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3>實作能力</h3>
+          <div class="skill-item-container">
+            <div class="skill-item-bar">
+              <div class="skill-label">
+                <span>電腦組裝</span>
+                <span>92%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" style="width: 92%"></div>
+              </div>
+            </div>
+            <div class="skill-item-bar">
+              <div class="skill-label">
+                <span>影片剪輯</span>
+                <span>85%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" style="width: 85%"></div>
+              </div>
+            </div>
+            <div class="skill-item-bar">
+              <div class="skill-label">
+                <span>生活專案執行力</span>
+                <span>90%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" style="width: 90%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3>工作與個人特質</h3>
+          <div class="skill-item-container">
+            <div class="skill-item-bar">
+              <div class="skill-label">
+                <span>抗壓性與耐操度</span>
+                <span>93%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" style="width: 93%"></div>
+              </div>
+            </div>
+            <div class="skill-item-bar">
+              <div class="skill-label">
+                <span>自律持續</span>
+                <span>96%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" style="width: 96%"></div>
+              </div>
+            </div>
+            <div class="skill-item-bar">
+              <div class="skill-label">
+                <span>動手能力強、願意研究</span>
+                <span>94%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" style="width: 94%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 專案作品 -->
+  <section id="projects">
+    <div class="container">
+      <h2>專案作品</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-header">
+            <h3>健身成果展示</h3>
+            <div class="role">個人興趣 | 持續投入</div>
+          </div>
+          <div class="project-content">
+            <div class="project-image" style="width: 100%; height: 200px; background: #f0f0f0; border-radius: 8px; margin-bottom: 15px; overflow: hidden;">
+              <img src="圖1.jpg" alt="健身成果" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div class="project-description">
+              <p>這是我持續投入的興趣與習慣，紀錄自己在健身過程中的變化與成果。從訓練動作到身體體態的進步，都是我努力的證明。展示對目標的堅持和自律的能力。</p>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">增肌</span>
+              <span class="project-tag">減脂</span>
+              <span class="project-tag">訓練菜單</span>
+              <span class="project-tag">2024-至今</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <h3>Valorant HL 影片剪輯</h3>
+            <div class="role">內容創作 | 技術展示</div>
+          </div>
+          <div class="project-content">
+            <div class="project-description">
+              <p>把自己在遊戲《Valorant》中的亮眼操作剪成精華影片，純粹剪自己爽，也當作技術紀錄。透過剪輯，練到基本節奏感與影片呈現方式，展示創意和技術整合能力。</p>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">影片剪輯</span>
+              <span class="project-tag">節奏感</span>
+              <span class="project-tag">創意呈現</span>
+              <a href="https://youtu.be/Q9925mFjUZI" class="project-tag" style="text-decoration: none; cursor: pointer;">🎬 觀看影片</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <h3>自組電腦項目</h3>
+            <div class="role">硬體整合 | 實踐成果</div>
+          </div>
+          <div class="project-content">
+            <div class="project-image" style="width: 100%; height: 200px; background: #f0f0f0; border-radius: 8px; margin-bottom: 15px; overflow: hidden;">
+              <img src="圖2.jpg" alt="電腦組裝" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div class="project-description">
+              <p>利用研究與打工存的錢，自己買零件、自己組，成功完成第一台屬於我的客製化電腦。這個作品代表我把興趣變成實際成果的能力，從理論到實踐的完整過程。</p>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">硬體研究</span>
+              <span class="project-tag">組裝實踐</span>
+              <span class="project-tag">客製化</span>
+              <span class="project-tag">2025年初</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <h3>高中自主學習報告</h3>
+            <div class="role">學習成果 | 獨立探索</div>
+          </div>
+          <div class="project-content">
+            <div class="project-description">
+              <p>這是我在高中時完成的自主學習報告，包含研究內容、架構、資料整理能力，代表我在學生時期就有獨立探索的能力和良好的組織管理技巧。</p>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">研究能力</span>
+              <span class="project-tag">資料整理</span>
+              <span class="project-tag">獨立學習</span>
+              <a href="https://docs.google.com/presentation/d/1sfJyPjD4TkQK4IGpIu2Jc2G5I3wCFVnek5Ya_HWMpJA/edit?slide=id.g2a78f16d089_0_26#slide=id.g2a78f16d089_0_26" class="project-tag" style="text-decoration: none; cursor: pointer;">📄 查看報告</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 聯絡方式 -->
+  <section id="contact">
+    <div class="container contact-section">
+      <h2>聯絡我</h2>
+      <p style="margin-bottom: 30px;">歡迎聯絡我討論任何合作機會或技術問題</p>
+      
+      <div class="contact-info">
+        <div class="contact-item">
+          <span>📧</span>
+          <a href="mailto:toby94op@gmail.com">toby94op@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <span>📱</span>
+          <a href="tel:0983344804">0983344804</a>
+        </div>
+        <div class="contact-item">
+          <span>📍</span>
+          <span>台北市，台灣</span>
+        </div>
+      </div>
+
+      <h3 style="text-align: center; color: #667eea; margin: 30px 0 20px;">社交媒體</h3>
+      <div class="social-links">
+        <a href="https://github.com" class="social-icon" title="GitHub">
+          <span style="font-size: 1.5rem;">🐙</span>
+        </a>
+        <a href="https://instagram.com/_t0byii.y" class="social-icon" title="Instagram">
+          <span style="font-size: 1.5rem;">📷</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁腳 -->
+  <footer>
+    <p>&copy; 2025 李毅. 版權所有。</p>
+  </footer>
+
+  <script>
+    // 平滑滾動
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // 動畫效果 - 當元素進入視口時
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animation = 'fadeInUp 0.6s ease-out forwards';
+          
+          // 特殊處理技能進度條動畫
+          if (entry.target.querySelector('.skill-progress')) {
+            const progressBars = entry.target.querySelectorAll('.skill-progress');
+            progressBars.forEach((bar, index) => {
+              setTimeout(() => {
+                bar.style.transition = 'width 0.8s ease-out';
+                bar.style.width = bar.parentElement.parentElement.parentElement.querySelector('.skill-label span:last-child').textContent;
+              }, index * 100);
+            });
+          }
+          
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.experience-item, .education-item, .project-card, .skill-category').forEach(el => {
+      el.style.opacity = '0';
+      observer.observe(el);
+    });
+
+    // 社交媒體按鈕懸停效果
+    document.querySelectorAll('.social-icon').forEach(icon => {
+      icon.addEventListener('mouseenter', function() {
+        this.style.transform = 'scale(1.15) rotate(5deg)';
+      });
+      icon.addEventListener('mouseleave', function() {
+        this.style.transform = 'scale(1) rotate(0deg)';
+      });
+    });
+
+    // 專案卡片懸停效果
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-8px) scale(1.02)';
+      });
+      card.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0) scale(1)';
+      });
+    });
+
+    // 導航欄激活狀態
+    window.addEventListener('scroll', () => {
+      let current = '';
+      const sections = document.querySelectorAll('section');
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (pageYOffset >= sectionTop - 200) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      document.querySelectorAll('nav a').forEach(link => {
+        link.style.opacity = '0.6';
+        if (link.getAttribute('href') === '#' + current) {
+          link.style.opacity = '1';
+          link.style.fontWeight = 'bold';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
