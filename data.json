@@ -1,0 +1,11 @@
+{
+  "title": "我的 Web 技術學習成果",
+  "description": "透過 jQuery 的 $.ajax() 讀取 JSON 檔案，並將內容動態呈現在網頁上。",
+  "skills": [
+    "HTML5：網頁結構",
+    "CSS：版面與視覺樣式",
+    "jQuery：按鈕與動畫互動",
+    "Ajax：非同步取得資料",
+    "JSON：結構化資料格式"
+  ]
+}
