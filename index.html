@@ -529,6 +529,8 @@
         font-size: 0.85rem;
       }
     }
+    .lab-button { background:#667eea;color:white;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;font:inherit; }
+    .lab-button:hover,.lab-button:focus-visible { background:#5645aa; }
   </style>
 </head>
 <body>
@@ -541,6 +543,7 @@
       <li><a href="#skills">技能</a></li>
       <li><a href="#projects">專案作品</a></li>
       <li><a href="#contact">聯絡我</a></li>
+      <li><a href="#web-lab">Web 技術展示</a></li>
     </ul>
   </nav>
 
@@ -868,11 +871,58 @@
     </div>
   </section>
 
+  <!-- Web 基本原理與技術：jQuery、Ajax、JSON 實作 -->
+  <section id="web-lab">
+    <div class="container">
+      <h2>Web 技術互動展示</h2>
+      <p>這個區塊使用 jQuery 操作網頁元素，並透過 Ajax 讀取 JSON 資料。</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin:20px 0;">
+        <button type="button" id="jquery-toggle" class="lab-button">jQuery：顯示／隱藏介紹</button>
+        <button type="button" id="ajax-load" class="lab-button">Ajax：載入 JSON 資料</button>
+      </div>
+      <p id="jquery-message" style="background:#f1f0ff;padding:18px;border-radius:8px;">這段文字可以透過 jQuery 的 slideToggle() 展開或收合。</p>
+      <div id="ajax-result" aria-live="polite" style="margin-top:18px;padding:18px;background:#f8f9fa;border-radius:8px;">點擊「Ajax：載入 JSON 資料」查看結果。</div>
+    </div>
+  </section>
+
   <!-- 頁腳 -->
   <footer>
     <p>&copy; 2025 李毅. 版權所有。</p>
   </footer>
 
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script>
+    // jQuery：點擊按鈕，切換介紹文字的顯示狀態
+    $(function () {
+      $('#jquery-toggle').on('click', function () {
+        $('#jquery-message').slideToggle(350);
+      });
+
+      // Ajax：以 HTTP GET 請求讀取同目錄的 JSON 檔案
+      $('#ajax-load').on('click', function () {
+        const $result = $('#ajax-result');
+        $result.text('資料載入中…');
+        $.ajax({
+          url: 'data.json',
+          method: 'GET',
+          dataType: 'json',
+          cache: false
+        }).done(function (data) {
+          // 使用 text() 避免把外部資料當成 HTML 執行
+          $result.empty()
+            .append($('<h3>').text(data.title))
+            .append($('<p>').text(data.description));
+          const $list = $('<ul>').css({marginTop:'10px',paddingLeft:'24px'});
+          (Array.isArray(data.skills) ? data.skills : []).forEach(function (skill) {
+            $list.append($('<li>').text(skill));
+          });
+          $result.append($list);
+        }).fail(function () {
+          $result.text('讀取失敗。請確認 data.json 與 index.html 放在同一資料夾，並透過 GitHub Pages 或本機伺服器開啟網站。');
+        });
+      });
+    });
+  </script>
   <script>
     // 平滑滾動
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
